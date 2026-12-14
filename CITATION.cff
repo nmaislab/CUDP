@@ -8,7 +8,7 @@ authors:
 date-released: 2026-11-16
 year: 2026
 license: MIT
-repository-code: "https://github.com/merlery/CUDP"
+repository-code: "https://github.com/nmaislab/CUDP"
 type: software
 preferred-citation:
   type: thesis

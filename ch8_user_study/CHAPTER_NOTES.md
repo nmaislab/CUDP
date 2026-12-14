@@ -24,7 +24,7 @@ Labels are those in the chapter source; figure files keep their `_ch9` names fro
 
 The N = 97 check removes the three participants flagged on three or more of five quality checks: completion under five minutes, the same answer on all ten SUS items, on all four trust items, or on all three load items, and sliders left at the start position. All three finished in under five minutes.
 
-Bootstrap intervals depend on the order of the rows, and the rows were reordered by the random participant IDs. Intervals computed from the public data may therefore differ from the thesis in the last digit. For example, the kind-of-data variance component is [1.2%, 10.7%] here and [1.3%, 10.8%] in the thesis. Point estimates are identical.
+Bootstrap intervals depend on the order of the rows, and the rows were reordered by the random participant IDs. Intervals computed from the de-identified data may therefore differ from the thesis in the last digit. For example, the kind-of-data variance component is [1.2%, 10.7%] here and [1.3%, 10.8%] in the thesis. Point estimates are identical.
 
 ## Check command
 
@@ -34,6 +34,9 @@ From `part_B/ch8_user_study/`, on a CPU, in about 3 seconds:
 pip install -r code/requirements.txt
 python3 -I code/check_ch8.py data/ch8_user_study_deidentified.csv outputs
 ```
+
+The data file is not part of the repository. It is kept by the lab; copy it to `data/ch8_user_study_deidentified.csv`
+before running the command (see the root README, "User study data").
 
 It runs `ch8_extra_analysis.py` on all 100 participants and on the N = 97 check, compares 16 reported numbers with the thesis, prints OK or FAIL for each, and exits with status 1 if any differ.
 
@@ -47,7 +50,7 @@ Both packages are pinned in `code/requirements.txt`. `openpyxl` is needed only t
 
 ## Data
 
-- `data/ch8_user_study_deidentified.csv`: one row per participant, 100 rows, 55 columns (answers, slider weights, inferred weights, chosen and recommended budgets, completion time, age bracket, technical background, privacy-tool use).
+- `data/ch8_user_study_deidentified.csv` (kept outside the repository): one row per participant, 100 rows, 55 columns (answers, slider weights, inferred weights, chosen and recommended budgets, completion time, age bracket, technical background, privacy-tool use).
 - `data/README.md`: what was removed, and one line per column.
 - `instrument/survey_index.html`: the survey page as deployed on Prolific (July 2026), with the submission endpoint, the Prolific completion code and all contact details redacted. With the endpoint left as a placeholder, the page submits nowhere and copies the answers to the clipboard instead.
 - `instrument/apps_script_backend.gs`: the Google Apps Script that wrote each submission to a Google Sheet. It contains no keys or addresses.
@@ -60,8 +63,8 @@ None. This code was written in chat sessions, not in a repository. `ch8_extra_an
 
 - **The collected response file (`UCLDP_results.xlsx`).** It contains session IDs, completion codes, timestamps, user agents, locales and free-text answers; only the de-identified file is public.
 - **The 18 demo rows.** They are survey tests, not participants.
-- **The free-text answers (OE2 to OE4).** Participants may identify themselves in free text. The open-answer theme counts in the chapter, made by `code_open.py` in another part, therefore cannot be reproduced from the public data.
-- **Browser locale.** It is location data. The sentence that most participants used a US English locale cannot be checked from the public data.
+- **The free-text answers (OE2 to OE4).** Participants may identify themselves in free text. The open-answer theme counts in the chapter, made by `code_open.py` in another part, therefore cannot be reproduced from the de-identified data.
+- **Browser locale.** It is location data. The sentence that most participants used a US English locale cannot be checked from the de-identified data.
 - **The de-identification script.** It needs the collected file, and its random ID order is deliberately not reproducible.
 - **The live submission endpoint and the Prolific completion code.** The first would let anyone write to the study sheet; the second would let anyone claim completion.
 - **The contact emails and phone number on the consent and thank-you screens.** Redacted at the author's request.

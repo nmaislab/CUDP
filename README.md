@@ -6,8 +6,8 @@ Budget Selection in Central and Federated Settings**
 Wenjun Yang, University of Washington Tacoma, 2026.
 
 This repository holds the code, configurations, recorded results and check commands for Chapters 4 to 8 of the
-dissertation, and the de-identified data of the Chapter 8 user study. Each chapter directory is self-contained and
-is run from inside that directory.
+dissertation. The de-identified data of the Chapter 8 user study are not part of the repository (see "User study
+data"). Each chapter directory is self-contained and is run from inside that directory.
 
 | Directory | Chapter |
 |---|---|
@@ -37,6 +37,8 @@ two-line `ch8_user_study/code/requirements.txt` (numpy and pandas, same versions
 ## Check commands
 
 Each command is run from the chapter directory in the environment above. None of them needs a dataset download.
+The Chapter 8 command needs the de-identified data file, which is kept outside the repository (see "User study
+data"); copy it to `ch8_user_study/data/ch8_user_study_deidentified.csv` first.
 
 | Chapter | Command | What it checks |
 |---|---|---|
@@ -126,7 +128,7 @@ names from an earlier chapter numbering.
 | N = 97 check, Sensitivity Analysis | `code/check_ch8.py` | `outputs/n97/extra_analysis.json` |
 
 The main analysis script `analysis.py` and the open-answer coding script `code_open.py` are not part of this
-repository. Bootstrap intervals computed from the public data may differ from the thesis in the last digit because
+repository. Bootstrap intervals computed from the de-identified data may differ from the thesis in the last digit because
 the rows were reordered; point estimates are identical (see the chapter notes).
 
 ### `thesis_figures/`
@@ -148,7 +150,7 @@ checks their SHA-256.
 | 5 | UCI Adult, UCI Bank Marketing, MNIST, Fashion-MNIST | `ch5_ldpmic/data/MANIFEST.md`; download with `make data` |
 | 6 | none; uses the Chapter 4 results in `inputs/ch6_inputs.csv` | — |
 | 7 | none; simulated users | — |
-| 8 | the de-identified user study data, included | `ch8_user_study/data/` |
+| 8 | the de-identified user study data, not included | kept by the lab; column descriptions in `ch8_user_study/data/README.md` |
 
 ## Development repositories
 
@@ -165,7 +167,9 @@ that code without its history.
 
 ## User study data
 
-The Chapter 8 data are de-identified. The study was reviewed by the University of Washington Human Subjects
+The Chapter 8 data are de-identified and are kept outside this repository. The file
+`ch8_user_study_deidentified.csv` is held by the NMAIS lab (Dr. Eyhab Al-Masri, University of Washington Tacoma);
+place it in `ch8_user_study/data/` to run the Chapter 8 check. The study was reviewed by the University of Washington Human Subjects
 Division and determined to be exempt (IRB STUDY00025867). `ch8_user_study/data/README.md` lists what was removed
 and describes each column; `ch8_user_study/CHAPTER_NOTES.md` lists what was excluded and why.
 

@@ -2,6 +2,9 @@
 
 `ch8_user_study_deidentified.csv`: one row per participant, 100 rows, 55 columns.
 
+The file is not part of the repository. It is kept by the lab (see the root README, "User study data"); place it in
+this folder to run the Chapter 8 check.
+
 The study was reviewed by the University of Washington Human Subjects Division and determined to be exempt (IRB ID STUDY00025867). Participants were recruited on Prolific.
 
 The data are de-identified. Removed from the collected file:

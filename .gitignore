@@ -20,3 +20,4 @@ ch4_micdp/results/ch4/draft3_smoke/
 ch7_privagent/results/ch7_smoke/
 ch8_user_study/outputs/
 CUDP.zip
+ch8_user_study/data/*.csv
